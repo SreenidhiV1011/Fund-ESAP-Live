@@ -530,7 +530,7 @@ var lastPayload = null, lastSave = null;
 function doneHtml() {
   return '<div class="modal" style="max-width:520px"><div class="modal-hd"><div class="modal-title">ESG questionnaire ready</div>' +
     '<div class="modal-close" id="icDoneX" role="button" aria-label="Close">×</div></div>' +
-    '<div class="modal-body"><p style="font-size:.95rem;line-height:1.7">Hey,<br><br>Thank you for filling the ESG IC Form. Please download this initial screening questionnaire and send it to the promoter provided we sign the term sheet (with me in cc). I will take this forward with the promoter(s).</p>' +
+    '<div class="modal-body"><p style="font-size:.95rem;line-height:1.7">Hey <span id="icDoneName"></span>,<br><br>Thank you for filling the ESG IC Form. Please download this initial screening questionnaire and send it to the promoter provided we sign the term sheet (with me in cc). I will take this forward with the promoter(s).</p>' +
     '<div class="ic-meta" id="icDoneMeta"></div><div id="icSaveState"></div></div>' +
     '<div class="modal-footer"><button type="button" class="btn secondary" id="icDoneClose">Close</button>' +
     '<button type="button" class="btn primary" id="icDoneDl">Download questionnaire (.xlsx)</button></div></div>';
@@ -559,7 +559,7 @@ function openDone() {
   $('#icDoneMeta').innerHTML = '<b>' + escH(p.company) + '</b><br>Sector: ' + escH(p.sectorLabel) +
     '<br>Geography: ' + escH(geoText(p)) + '<br>File: Master ESG Screening Checklist (the same for every sector).';
   renderSaveState();
-  $('#icDone').classList.add('on');
+  var cu=window.firebase&&firebase.auth().currentUser;$('#icDoneName').textContent=cu?(cu.displayName||(cu.email||'').split('@')[0]):'';$('#icDone').classList.add('on');
 }
 function closeDone() {
   $('#icDone').classList.remove('on');
